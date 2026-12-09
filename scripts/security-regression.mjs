@@ -11,7 +11,11 @@ import Decimal from 'decimal.js'
 
 // Run from the Scenario 2 root, using a fresh copy of the local data.
 const origin = 'http://127.0.0.1:3005'
-const source = resolve('.data')
+// CI must use the generated fixture, never private project data.
+if (process.env.CI === 'true' && !process.env.PCE_TEST_SOURCE) {
+  throw new Error('CI requires PCE_TEST_SOURCE; run npm test to generate the fixture')
+}
+const source = resolve(process.env.PCE_TEST_SOURCE || '.data')
 const entry = resolve('.output/server/index.mjs')
 let dir, child, db, original, passed = 0
 const check = (name, fn) => { return Promise.resolve().then(fn).then(() => { passed++; console.log(`PASS ${name}`) }) }
