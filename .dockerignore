@@ -12,3 +12,9 @@ company_files
 *.zip
 *.sqlite
 *.exe
+.playwright
+playwright-report
+test-results
+submission/evidence
+packaging/windows/stage
+packaging/windows/dist
