@@ -7,10 +7,12 @@ const compose = (...args) => execFileSync('docker', ['compose', '-p', project, .
 const inside = (...args) => compose('exec', '-T', 'procurement', ...args)
 const origin = 'http://127.0.0.1:3001'
 const url = path => `${origin}/api/${path}`
-const json = { 'Content-Type': 'application/json', Origin: origin }
+const json = { 'Content-Type': 'application/json', Origin: origin, Connection: 'close' }
 
 async function get(path, cookie) {
-  const response = await fetch(url(path), { headers: cookie ? { Cookie: cookie } : {}, signal: AbortSignal.timeout(5000) })
+  const headers = new Headers({ Connection: 'close' })
+  if (cookie) headers.set('Cookie', cookie)
+  const response = await fetch(url(path), { headers, signal: AbortSignal.timeout(5000) })
   assert.equal(response.status, 200, path)
   return response.json()
 }

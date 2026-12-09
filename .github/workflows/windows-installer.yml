@@ -53,15 +53,17 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: scenario-2-windows-x64
           path: installer
-      - name: Attach the verified installer and SHA-256 checksum
+      - name: Attach the verified installer, demo and evidence
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          cd installer
-          sha256sum ./*.exe > windows-installer-sha256.txt
-          gh release upload "$RELEASE_TAG" ./*.exe windows-installer-sha256.txt --repo "$GITHUB_REPOSITORY"
+          (cd installer && sha256sum ./*.exe > windows-installer-sha256.txt)
+          gh release upload "$RELEASE_TAG" installer/*.exe installer/windows-installer-sha256.txt \
+            submission/evidence/scenario2-demo.mp4 submission/evidence/scenario2-evidence.zip \
+            --repo "$GITHUB_REPOSITORY" --clobber
