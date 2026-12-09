@@ -13,7 +13,7 @@ Use Node.js 26 and npm. From the repository root:
 ```sh
 npm ci
 npm run build
-HOST=127.0.0.1 node --env-file-if-exists=.env .output/server/index.mjs
+HOST=127.0.0.1 PORT=3001 node --env-file-if-exists=.env .output/server/index.mjs
 ```
 
 Open [http://127.0.0.1:3001](http://127.0.0.1:3001) and create the first administrator. The development command is `npm run dev -- --host 127.0.0.1 --port 3001`. For native configuration, copy `.env.example` to `.env` and set the applicable values. See the operations guide for commercial data and AI settings.

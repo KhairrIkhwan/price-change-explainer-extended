@@ -1,4 +1,4 @@
-param([string]$Version = '0.1.0')
+param([ValidatePattern('^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$')][string]$Version = '0.1.0')
 
 $ErrorActionPreference = 'Stop'
 $stage = Join-Path $PSScriptRoot 'stage'
