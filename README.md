@@ -1,75 +1,40 @@
-# Nuxt Minimal Starter
+# Price Change Explainer Extended
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Scenario 2 is the supplier and procurement workspace for the Price Change Explainer capstone. It imports a catalog from SAP exports, records and reviews supplier price changes, re-costs products against an imported financial snapshot, and produces a source-linked explanation.
 
-## Setup
+- [Setup, Windows and Docker operations](docs/operations.md)
+- [Architecture and financial data flow](docs/architecture.md)
+- [Submission index and verification evidence](submission/README.md)
 
-Make sure to install dependencies:
+## Run locally
 
-```bash
-# npm
-npm install
+Use Node.js 26 and npm. From the repository root:
 
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
+```sh
+npm ci
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+HOST=127.0.0.1 node --env-file-if-exists=.env .output/server/index.mjs
 ```
 
-Locally preview production build:
+Open [http://127.0.0.1:3001](http://127.0.0.1:3001) and create the first administrator. The development command is `npm run dev -- --host 127.0.0.1 --port 3001`. For native configuration, copy `.env.example` to `.env` and set the applicable values. See the operations guide for commercial data and AI settings.
 
-```bash
-# npm
-npm run preview
+## Run with Docker Compose
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+```sh
+docker compose up -d --build --wait
+docker compose exec procurement node scripts/bootstrap-admin.mjs
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Sign in at [http://127.0.0.1:3001](http://127.0.0.1:3001). The terminal command connects to the server inside the container and prompts for the first administrator's password without echoing it. Compose keeps application data in a named volume.
+
+## Verify
+
+```sh
+npx playwright install chromium
+npm run lint
+npx nuxt typecheck
+npm test
+node scripts/demo.mjs
+```
+
+The default suite uses isolated synthetic data to check the production build, API, roles, browser workflow and 20 authenticated concurrent users. On Linux, install Chromium system dependencies using the [Playwright instructions](https://playwright.dev/docs/browsers#install-system-dependencies).

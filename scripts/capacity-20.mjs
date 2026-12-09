@@ -9,7 +9,10 @@ import Database from 'better-sqlite3'
 
 // Run from the Scenario 2 root, using a fresh copy of the local data.
 const origin = 'http://127.0.0.1:3004'
-const source = resolve('.data')
+if (process.env.CI === 'true' && !process.env.PCE_TEST_SOURCE) {
+  throw new Error('CI capacity tests need an isolated fixture directory.')
+}
+const source = resolve(process.env.PCE_TEST_SOURCE || '.data')
 const entry = resolve('.output/server/index.mjs')
 let dir, child, db, original, passed = 0
 const check = (name, fn) => { return Promise.resolve().then(fn).then(() => { passed++; console.log(`PASS ${name}`) }) }
