@@ -1,0 +1,9 @@
+services:
+  procurement:
+    volumes:
+      - type: bind
+        source: ${PCE_SAP_EXPORT_DIR:?Set PCE_SAP_EXPORT_DIR to the local SAP exports directory}
+        target: /app/sap-exports
+        read_only: true
+        bind:
+          create_host_path: false

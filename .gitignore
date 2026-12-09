@@ -44,3 +44,4 @@ backups/
 
 test-results/
 playwright-report/
+packaging/windows/stage/

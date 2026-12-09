@@ -9,6 +9,7 @@ export default defineConfig({
   use: {
     ...devices['Desktop Chrome'],
     baseURL: process.env.PCE_TEST_ORIGIN || 'http://127.0.0.1:3003',
+    launchOptions: { executablePath: process.env.PCE_CHROMIUM_PATH },
     trace: 'off', screenshot: 'off', video: 'off'
   }
 })

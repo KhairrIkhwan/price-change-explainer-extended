@@ -1,0 +1,23 @@
+name: Scenario 2 Docker deployment
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Build and start Docker Compose
+        run: docker compose -p pce-ci up -d --build --wait --wait-timeout 120
+      - name: Verify setup, authentication, backup and persistence
+        run: node scripts/docker-smoke.mjs
+      - name: Print service logs on failure
+        if: failure()
+        run: docker compose -p pce-ci logs --no-color
+      - name: Remove the isolated CI project
+        if: always()
+        run: docker compose -p pce-ci down -v

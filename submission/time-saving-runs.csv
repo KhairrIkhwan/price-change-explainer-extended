@@ -1,0 +1,1 @@
+participant_id,scenario,paired_task_id,case_id,method,method_order,started_at_utc,ended_at_utc,elapsed_seconds,completed,correct,source_correct,exclusion_reason,notes

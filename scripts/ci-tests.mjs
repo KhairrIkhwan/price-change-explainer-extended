@@ -60,5 +60,6 @@ try {
   console.log('PASS synthetic fixture initialized using production schema')
   await run(['scripts/security-regression.mjs'])
   await run(['scripts/browser-regression.mjs'])
-  console.log('SUCCESS: clean-data CI unit, security/API and browser tests passed')
+  await run(['scripts/capacity-20.mjs'])
+  console.log('SUCCESS: clean-data CI unit, security/API, browser and capacity tests passed')
 } finally {await stop();await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:200})}
