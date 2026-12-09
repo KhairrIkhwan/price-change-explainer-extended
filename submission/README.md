@@ -1,6 +1,6 @@
 # Capstone submission index
 
-This repository delivers the Scenario 2 application and its reproducible verification. The GIF-free walkthrough and Windows x64 installer are distributed through the repository's private GitHub release. The original Scenario 1 project and capstone handbook are separate course inputs.
+This repository delivers the Scenario 2 application and its reproducible verification. The walkthrough and Windows x64 installer are distributed through the [private GitHub release](https://github.com/KhairrIkhwan/price-change-explainer-extended/releases/tag/scenario2-v0.1.0). The original Scenario 1 project and capstone handbook are separate course inputs.
 
 | Roadmap | Status and evidence |
 |---|---|
